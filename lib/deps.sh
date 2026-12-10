@@ -183,18 +183,18 @@ get_latest_pastel_version() {
 # Auto-install pastel if missing
 install_pastel() {
     log_info "pastel not found — attempting automatic installation..."
-    
+
     # Detect OS and architecture
     local os arch download_url
     os=$(uname -s | tr '[:upper:]' '[:lower:]')
     arch=$(uname -m)
-    
+
     # Map architecture names
     case "$arch" in
-        x86_64|amd64)
+        x86_64 | amd64)
             arch="x86_64"
             ;;
-        aarch64|arm64)
+        aarch64 | arm64)
             arch="aarch64"
             ;;
         *)
@@ -205,7 +205,7 @@ install_pastel() {
             exit 1
             ;;
     esac
-    
+
     # Map OS names
     case "$os" in
         linux)
@@ -222,7 +222,7 @@ install_pastel() {
             exit 1
             ;;
     esac
-    
+
     # Get latest version
     local version
     version=$(get_latest_pastel_version)
@@ -230,19 +230,19 @@ install_pastel() {
         log_warn "Could not fetch latest version — trying v0.10.0"
         version="0.10.0"
     fi
-    
+
     log_verbose "Latest pastel version: v${version}"
-    
+
     # Construct download URL
     download_url="https://github.com/sharkdp/pastel/releases/download/v${version}/pastel-v${version}-${arch}-${os}.tar.gz"
-    
+
     log_info "Downloading pastel v${version} for ${arch}-${os}..."
     log_verbose "URL: $download_url"
-    
+
     # Download to temp dir
     local temp_dir
     temp_dir=$(mktemp -d)
-    
+
     if ! curl -fsSL "$download_url" -o "${temp_dir}/pastel.tar.gz"; then
         log_error "Download failed"
         rm -rf "$temp_dir"
@@ -252,7 +252,7 @@ install_pastel() {
         echo "  or visit: https://github.com/sharkdp/pastel/releases"
         exit 1
     fi
-    
+
     # Extract
     log_info "Extracting..."
     if ! tar -xzf "${temp_dir}/pastel.tar.gz" -C "$temp_dir"; then
@@ -269,7 +269,7 @@ install_pastel() {
         rm -rf "$temp_dir"
         exit 1
     fi
-    
+
     # Install to user bin or /usr/local/bin
     local install_dir
     if [[ -w "/usr/local/bin" ]]; then
@@ -284,7 +284,7 @@ install_pastel() {
         install_dir="$HOME/.local/bin"
         log_warn "Created $install_dir — add to PATH if needed"
     fi
-    
+
     log_info "Installing to ${install_dir}/pastel..."
     if ! mv "$pastel_binary" "${install_dir}/pastel"; then
         log_error "Installation failed (permission denied?)"
@@ -294,12 +294,12 @@ install_pastel() {
         echo "  sudo mv $pastel_binary /usr/local/bin/"
         exit 1
     fi
-    
+
     chmod +x "${install_dir}/pastel"
     rm -rf "$temp_dir"
-    
+
     # Verify
-    if command -v pastel &> /dev/null; then
+    if command -v pastel &>/dev/null; then
         log_success "pastel v${version} installed successfully"
     else
         log_error "Installation completed but pastel not in PATH"
@@ -359,7 +359,7 @@ check_dependencies() {
 }
 
 print_deps_usage() {
-    cat << 'EOF'
+    cat <<'EOF'
 Usage: deps.sh [OPTIONS]
 
 Dependency resolution for design-flows.
@@ -394,7 +394,7 @@ deps_main() {
                 VERBOSE=true
                 shift
                 ;;
-            -h|--help)
+            -h | --help)
                 print_deps_usage
                 exit 0
                 ;;

@@ -46,7 +46,7 @@ generate_chrome() {
     safe_name=$(echo "$THEME_NAME" | tr ' ' '-' | tr -cd '[:alnum:]-_')
 
     local json
-    json="$(cat << JSONEOF
+    json="$(cat <<JSONEOF
 {
   "manifest_version": 3,
   "version": "1.0.0",
@@ -79,7 +79,7 @@ generate_chrome() {
   }
 }
 JSONEOF
-)"
+    )"
 
     write_target_file "$outfile" "$json"
 }

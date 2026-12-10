@@ -28,7 +28,7 @@ generate_firefox() {
     safe_name=$(echo "$THEME_NAME" | tr ' ' '-' | tr -cd '[:alnum:]-_' | tr '[:upper:]' '[:lower:]')
 
     local json
-    json="$(cat << JSONEOF
+    json="$(cat <<JSONEOF
 {
   "manifest_version": 2,
   "version": "1.0.0",
@@ -72,7 +72,7 @@ generate_firefox() {
   }
 }
 JSONEOF
-)"
+    )"
 
     write_target_file "$outfile" "$json"
 }
