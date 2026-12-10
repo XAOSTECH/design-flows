@@ -53,7 +53,7 @@ write_target_file() {
     local dir
     dir="$(dirname "$filepath")"
     mkdir -p "$dir"
-    printf '%s\n' "$content" > "$filepath"
+    printf '%s\n' "$content" >"$filepath"
     log_success "Wrote: ${filepath}"
 }
 

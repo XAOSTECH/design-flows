@@ -40,12 +40,12 @@ resolve_default_output() {
 get_next_version() {
     local base_filename="$1"
     local full_path="$2"
-    
+
     # Extract directory and base name without extension
     local dir="${full_path%/*}"
     local filename="${base_filename%.*}"
     local ext=".${base_filename##*.}"
-    
+
     # Find highest existing version number (theme1, theme2, etc.)
     local max_ver=0
     if [[ -d "$dir" ]]; then
@@ -55,16 +55,16 @@ get_next_version() {
             while IFS= read -r file; do
                 # Extract number from filename: theme2.code-workspace → 2
                 local num=$(echo "$(basename "$file")" | sed "s/${filename}\([0-9]\+\)${ext}/\1/")
-                if (( num > max_ver )); then
+                if ((num > max_ver)); then
                     max_ver=$num
                 fi
-            done <<< "$matching_files"
+            done <<<"$matching_files"
         fi
     fi
-    
+
     local next_ver=$((max_ver + 1))
     local versioned_path="${dir}/${filename}${next_ver}${ext}"
-    
+
     echo "${next_ver},${versioned_path}"
 }
 
@@ -88,7 +88,7 @@ create_workspace_file() {
     local next_num=$(echo "$version_info" | cut -d',' -f1)
     local versioned_output=$(echo "$version_info" | cut -d',' -f2)
 
-    cat << EOF > "$versioned_output"
+    cat <<EOF >"$versioned_output"
 {
 	"folders": [
 		{
@@ -161,7 +161,7 @@ update_workspace_file() {
             }
 
             { print }
-            ' "$config" > "$tmp_file"
+            ' "$config" >"$tmp_file"
 
             mv "$tmp_file" "$config"
             log_success "Updated colour customizations in: $config"
@@ -178,7 +178,7 @@ update_workspace_file() {
                 next
             }
             { print }
-            ' "$config" > "$tmp_file"
+            ' "$config" >"$tmp_file"
 
             mv "$tmp_file" "$config"
             log_success "Added colour customizations to: $config"
@@ -197,7 +197,7 @@ update_workspace_file() {
             }
             print
         }
-        ' "$config" > "$tmp_file"
+        ' "$config" >"$tmp_file"
 
         mv "$tmp_file" "$config"
         log_success "Added settings section to: $config"
@@ -231,17 +231,17 @@ create_workspace_with_symlink() {
         local symlink_dir
         symlink_dir="$(dirname "$symlink_path")"
         local base_filename=$(basename "$symlink_path")
-        
+
         # Find the next version number to determine current version
         local version_info
         version_info=$(get_next_version "$base_filename" "$symlink_path")
         local next_num=$(echo "$version_info" | cut -d',' -f1)
         local current_num=$((next_num - 1))
-        
+
         # If not first run, restore previous version (convert symlink to hard copy)
-        if (( current_num > 0 )); then
+        if ((current_num > 0)); then
             local current_symlink="${symlink_dir}/${base_filename%.*}${current_num}.${base_filename##*.}"
-            
+
             if [[ -L "$current_symlink" ]]; then
                 # This symlink points to the old export file; convert to hard copy
                 local tmp_copy
@@ -255,7 +255,7 @@ create_workspace_with_symlink() {
     fi
 
     # ─── Write new workspace file ───────────────────────────────────────────────
-    cat << EOF > "$export_path"
+    cat <<EOF >"$export_path"
 {
 	"folders": [
 		{
@@ -283,7 +283,7 @@ EOF
         symlink_dir="$(dirname "$versioned_symlink")"
         local export_dir
         export_dir="$(dirname "$export_path")"
-        
+
         # Create relative or absolute symlink
         if [[ "$symlink_dir" == "$export_dir" ]]; then
             ln -s "$(basename "$export_path")" "$versioned_symlink"

@@ -16,7 +16,7 @@ generate_gpl() {
     body="${body%$'\n'}"
 
     local content
-    content="$(cat << GPLEOF
+    content="$(cat <<GPLEOF
 GIMP Palette
 Name: ${THEME_NAME}
 Columns: 10
@@ -25,7 +25,7 @@ Columns: 10
 #
 ${body}
 GPLEOF
-)"
+    )"
 
     write_target_file "$outfile" "$content"
 }

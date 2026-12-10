@@ -17,7 +17,7 @@ generate_theme_json() {
     # BG_LIGHTNESS: 0.0 = pure black, 0.12 = default dark, 0.5 = medium grey, 1.0 = white
     # Convert to 0-100 scale for pastel
     local bg_base bg_main bg_sidebar bg_panel bg_dark bg_hover bg_input bg_widget
-    
+
     # Calculate lightness values (convert 0.0-1.0 to 0-100 for pastel)
     local bg_main_l bg_sidebar_l bg_panel_l bg_dark_l bg_hover_l bg_input_l bg_widget_l
     bg_main_l=$(awk "BEGIN { printf \"%.1f\", $BG_LIGHTNESS * 100 }")
@@ -27,7 +27,7 @@ generate_theme_json() {
     bg_hover_l=$(awk "BEGIN { printf \"%.1f\", ($BG_LIGHTNESS + 0.10) * 100 }")
     bg_input_l=$(awk "BEGIN { printf \"%.1f\", ($BG_LIGHTNESS + 0.07) * 100 }")
     bg_widget_l=$(awk "BEGIN { printf \"%.1f\", ($BG_LIGHTNESS + 0.04) * 100 }")
-    
+
     # Create base greys at target lightness, then apply primary tint
     # Mix factors: higher = more grey (subtle tinting), lower = more primary (stronger tinting)
     bg_main=$(mix_colors "$(set_lightness '#808080' "$bg_main_l")" "$primary_hex" 0.90)
@@ -123,7 +123,7 @@ generate_theme_json() {
     t5=$(ensure_readable "${TERTIARY_SHADES[5]:-$tert_bright}")
 
     # ── Emit JSON ─────────────────────────────────────────────────────────────
-    cat << THEME_EOF
+    cat <<THEME_EOF
 		"workbench.colorCustomizations": {
 			// ═══════════════════════════════════════════════════════════
 			// 🎨 ${THEME_NAME}
