@@ -59,7 +59,7 @@ write_target_file() {
     local dir
     dir="$(dirname "$filepath")"
     mkdir -p "$dir"
-    printf '%s\n' "$content" > "$filepath"
+    printf '%s\n' "$content" >"$filepath"
     log_success "Wrote: ${filepath}"
 }
 
@@ -84,9 +84,9 @@ _add_shade_group() {
     local -a shades=("$@")
     local count="${#shades[@]}"
     local i scale_idx step
-    for (( i = 0; i < count; i++ )); do
-        scale_idx=$(( count - 1 - i ))
-        step="${PALGEN_SCALE[$scale_idx]:-$(( (i + 1) * 100 ))}"
+    for ((i = 0; i < count; i++)); do
+        scale_idx=$((count - 1 - i))
+        step="${PALGEN_SCALE[$scale_idx]:-$(((i + 1) * 100))}"
         _add_token "${prefix}-${step}" "$(get_hex "${shades[$i]}")"
     done
 }
@@ -97,7 +97,7 @@ _add_accent_group() {
     local -a cols=("$@")
     local i
     for i in "${!cols[@]}"; do
-        _add_token "${prefix}-$(( i + 1 ))" "$(get_hex "${cols[$i]}")"
+        _add_token "${prefix}-$((i + 1))" "$(get_hex "${cols[$i]}")"
     done
 }
 
@@ -128,15 +128,15 @@ collect_tokens() {
     TOKEN_GROUPS=()
 
     _add_base_group
-    _add_shade_group "primary"   "${PRIMARY_SHADES[@]}"
+    _add_shade_group "primary" "${PRIMARY_SHADES[@]}"
     _add_shade_group "secondary" "${SECONDARY_SHADES[@]}"
-    _add_shade_group "tertiary"  "${TERTIARY_SHADES[@]}"
+    _add_shade_group "tertiary" "${TERTIARY_SHADES[@]}"
 
-    [[ ${#ANALOGOUS_COLOURS[@]}     -gt 0 ]] && _add_accent_group "analogous"     "${ANALOGOUS_COLOURS[@]}"
-    [[ ${#TRIADIC_COLOURS[@]}       -gt 0 ]] && _add_accent_group "triadic"       "${TRIADIC_COLOURS[@]}"
-    [[ ${#BLEND_COLOURS[@]}         -gt 0 ]] && _add_accent_group "blend"         "${BLEND_COLOURS[@]}"
+    [[ ${#ANALOGOUS_COLOURS[@]} -gt 0 ]] && _add_accent_group "analogous" "${ANALOGOUS_COLOURS[@]}"
+    [[ ${#TRIADIC_COLOURS[@]} -gt 0 ]] && _add_accent_group "triadic" "${TRIADIC_COLOURS[@]}"
+    [[ ${#BLEND_COLOURS[@]} -gt 0 ]] && _add_accent_group "blend" "${BLEND_COLOURS[@]}"
     [[ ${#COMPLEMENTARY_COLOURS[@]} -gt 0 ]] && _add_accent_group "complementary" "${COMPLEMENTARY_COLOURS[@]}"
-    [[ ${#VARIATION_COLOURS[@]}     -gt 0 ]] && _add_accent_group "variation"     "${VARIATION_COLOURS[@]}"
+    [[ ${#VARIATION_COLOURS[@]} -gt 0 ]] && _add_accent_group "variation" "${VARIATION_COLOURS[@]}"
 
     # Build the ordered, de-duplicated list of group prefixes.
     local seen=" " name g

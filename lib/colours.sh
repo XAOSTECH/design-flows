@@ -13,10 +13,10 @@ log_verbose() {
     fi
 }
 
-log_info()    { echo -e "  \033[0;36m→\033[0m $1"; }
+log_info() { echo -e "  \033[0;36m→\033[0m $1"; }
 log_success() { echo -e "  \033[0;32m✓\033[0m $1"; }
-log_warn()    { echo -e "  \033[0;33m⚠\033[0m $1" >&2; }
-log_error()   { echo -e "  \033[0;31m✗\033[0m $1" >&2; }
+log_warn() { echo -e "  \033[0;33m⚠\033[0m $1" >&2; }
+log_error() { echo -e "  \033[0;31m✗\033[0m $1" >&2; }
 
 # ─── Low-Level Pastel Wrappers ────────────────────────────────────────────────
 
@@ -154,7 +154,7 @@ ensure_readable() {
     local ratio
     ratio=$(_contrast_ratio "$hex" "$bg")
     local attempts=0
-    while (( $(awk "BEGIN { print ($ratio < 3.0) ? 1 : 0 }") )) && (( attempts < 8 )); do
+    while (($(awk "BEGIN { print ($ratio < 3.0) ? 1 : 0 }"))) && ((attempts < 8)); do
         log_verbose "Contrast guard: $hex ratio=$ratio < 3.0 — lightening"
         hex=$(lighten "$hex" 0.05)
         ratio=$(_contrast_ratio "$hex" "$bg")
@@ -222,7 +222,10 @@ generate_palette() {
     primary_bright=$(saturate "$PRIMARY_COLOUR" "$sat_amount")
     primary_soft=$(lighten "$PRIMARY_COLOUR" "$light_amount")
     primary_dark=$(darken "$PRIMARY_COLOUR" "$dark_amount")
-    mapfile -t PRIMARY_SHADES < <(generate_gradient "$primary_dark" "$primary_bright" 4; generate_gradient "$primary_bright" "$primary_soft" 6)
+    mapfile -t PRIMARY_SHADES < <(
+        generate_gradient "$primary_dark" "$primary_bright" 4
+        generate_gradient "$primary_bright" "$primary_soft" 6
+    )
 
     # ── secondary shades ──
     log_verbose "Generating secondary gradient..."
@@ -233,7 +236,10 @@ generate_palette() {
     secondary_bright=$(saturate "$SECONDARY_COLOUR" "$sat_amount")
     secondary_soft=$(lighten "$SECONDARY_COLOUR" "$light_amount")
     secondary_dark=$(darken "$SECONDARY_COLOUR" "$dark_amount")
-    mapfile -t SECONDARY_SHADES < <(generate_gradient "$secondary_dark" "$secondary_bright" 4; generate_gradient "$secondary_bright" "$secondary_soft" 6)
+    mapfile -t SECONDARY_SHADES < <(
+        generate_gradient "$secondary_dark" "$secondary_bright" 4
+        generate_gradient "$secondary_bright" "$secondary_soft" 6
+    )
 
     # ── tertiary shades ──
     log_verbose "Generating tertiary gradient..."
@@ -244,17 +250,20 @@ generate_palette() {
     tertiary_bright=$(saturate "$TERTIARY_COLOUR" "$sat_amount")
     tertiary_soft=$(lighten "$TERTIARY_COLOUR" "$light_amount")
     tertiary_dark=$(darken "$TERTIARY_COLOUR" "$dark_amount")
-    mapfile -t TERTIARY_SHADES < <(generate_gradient "$tertiary_dark" "$tertiary_bright" 4; generate_gradient "$tertiary_bright" "$tertiary_soft" 6)
+    mapfile -t TERTIARY_SHADES < <(
+        generate_gradient "$tertiary_dark" "$tertiary_bright" 4
+        generate_gradient "$tertiary_bright" "$tertiary_soft" 6
+    )
 
     # ── analogous colours (±30° from each base) ──
     # Use hue-lifted variants so near-black primaries produce visible tints
     log_verbose "Generating analogous colours..."
     ANALOGOUS_COLOURS=(
-        "$(rotate_hue "$primary_hue_hex"  30)"
+        "$(rotate_hue "$primary_hue_hex" 30)"
         "$(rotate_hue "$primary_hue_hex" -30)"
-        "$(rotate_hue "$secondary_hue_hex"  30)"
+        "$(rotate_hue "$secondary_hue_hex" 30)"
         "$(rotate_hue "$secondary_hue_hex" -30)"
-        "$(rotate_hue "$tertiary_hue_hex"  30)"
+        "$(rotate_hue "$tertiary_hue_hex" 30)"
         "$(rotate_hue "$tertiary_hue_hex" -30)"
     )
 
@@ -310,7 +319,7 @@ generate_palette() {
 
     # ── variation-driven extra hues ──
     # VARIATION 0 = no extras, 0.5 = standard, 1.0 = rainbow cacophony
-    if (( $(awk "BEGIN { print ($VARIATION > 0) }") )); then
+    if (($(awk "BEGIN { print ($VARIATION > 0) }"))); then
         log_verbose "Generating variation hues (level $VARIATION)..."
         local steps angle_step
         # Number of extra hues scales with variation: 0→0  0.5→6  1.0→16
@@ -318,7 +327,7 @@ generate_palette() {
         angle_step=$(awk "BEGIN { printf \"%.1f\", 360.0 / $steps }")
         VARIATION_COLOURS=()
 
-        for (( i=0; i<steps; i++ )); do
+        for ((i = 0; i < steps; i++)); do
             local angle
             angle=$(awk "BEGIN { printf \"%.1f\", $i * $angle_step }")
             local rotated
@@ -327,7 +336,7 @@ generate_palette() {
             # Mix back toward primary by (1 - variation) so low variation keeps hues close while high variation lets them go wild.
             local mix_factor
             mix_factor=$(awk "BEGIN { printf \"%.2f\", 1.0 - $VARIATION }")
-            if (( $(awk "BEGIN { print ($mix_factor > 0.02) }") )); then
+            if (($(awk "BEGIN { print ($mix_factor > 0.02) }"))); then
                 rotated=$(mix_colors "$rotated" "$primary_hue_hex" "$mix_factor")
             fi
 

@@ -23,22 +23,22 @@ derive_ansi_palette() {
     TUI_SELECTION="${PRIMARY_SHADES[5]:-$primary_hex}"
 
     # ── Normal 0-7 ──
-    TUI_C0="$(darken "$TUI_BG" 0.05)"                                       # black
-    TUI_C1="${COMPLEMENTARY_COLOURS[0]:-$(rotate_hue "$primary_hex" 180)}"  # red
-    TUI_C2="${TRIADIC_COLOURS[2]:-$(rotate_hue "$primary_hex" 120)}"        # green
-    TUI_C3="${ANALOGOUS_COLOURS[2]:-$(rotate_hue "$secondary_hex" 30)}"     # yellow
-    TUI_C4="${ANALOGOUS_COLOURS[0]:-$(rotate_hue "$primary_hex" 30)}"       # blue
-    TUI_C5="$primary_hex"                                                   # magenta
-    TUI_C6="${TRIADIC_COLOURS[0]:-$(rotate_hue "$primary_hex" 120)}"        # cyan
-    TUI_C7="$(lighten "$TUI_FG" 0.0)"                                       # white
+    TUI_C0="$(darken "$TUI_BG" 0.05)"                                      # black
+    TUI_C1="${COMPLEMENTARY_COLOURS[0]:-$(rotate_hue "$primary_hex" 180)}" # red
+    TUI_C2="${TRIADIC_COLOURS[2]:-$(rotate_hue "$primary_hex" 120)}"       # green
+    TUI_C3="${ANALOGOUS_COLOURS[2]:-$(rotate_hue "$secondary_hex" 30)}"    # yellow
+    TUI_C4="${ANALOGOUS_COLOURS[0]:-$(rotate_hue "$primary_hex" 30)}"      # blue
+    TUI_C5="$primary_hex"                                                  # magenta
+    TUI_C6="${TRIADIC_COLOURS[0]:-$(rotate_hue "$primary_hex" 120)}"       # cyan
+    TUI_C7="$(lighten "$TUI_FG" 0.0)"                                      # white
 
     # ── Bright 8-15 (lifted variants of the normal set) ──
-    TUI_C8="$(lighten "$TUI_C0" 0.15)"    # bright black
-    TUI_C9="$(lighten "$TUI_C1" 0.1)"     # bright red
-    TUI_C10="$(lighten "$TUI_C2" 0.1)"    # bright green
-    TUI_C11="$(lighten "$TUI_C3" 0.1)"    # bright yellow
-    TUI_C12="$(lighten "$TUI_C4" 0.1)"    # bright blue
-    TUI_C13="$(lighten "$TUI_C5" 0.1)"    # bright magenta
-    TUI_C14="$(lighten "$TUI_C6" 0.1)"    # bright cyan
-    TUI_C15="$(lighten "$TUI_C7" 0.1)"    # bright white
+    TUI_C8="$(lighten "$TUI_C0" 0.15)" # bright black
+    TUI_C9="$(lighten "$TUI_C1" 0.1)"  # bright red
+    TUI_C10="$(lighten "$TUI_C2" 0.1)" # bright green
+    TUI_C11="$(lighten "$TUI_C3" 0.1)" # bright yellow
+    TUI_C12="$(lighten "$TUI_C4" 0.1)" # bright blue
+    TUI_C13="$(lighten "$TUI_C5" 0.1)" # bright magenta
+    TUI_C14="$(lighten "$TUI_C6" 0.1)" # bright cyan
+    TUI_C15="$(lighten "$TUI_C7" 0.1)" # bright white
 }
