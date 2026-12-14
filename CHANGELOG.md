@@ -1,5 +1,5 @@
 
-## [0.1.1] - 2026-11-02 (re-release)
+## [0.1.1] - 2026-12-14 (re-release)
 
 ### Added
 - add terminal and shell theme generation flow
@@ -8,16 +8,19 @@
 - add multi-target UI theme dispatcher
 
 ### Fixed
+- apply ShellCheck, shfmt and CodeQL remediation
 - honour --dry-run in GTK and GNOME Shell dir helpers
 - replace ((generated++)) with safe arithmetic
 - improve _require_arg error hint
 - guard against missing/unquoted arguments
 
 ### Changed
+- chore(dc-init): load workflows,actions,docs
+- chore: humanise hard-wrapped comments and prose
+- chore(dc-init): update workflows,actions,docs
 - chore: convert American spellings to British English
 - docs(README): document tuiGen flow and uiGen delegation
 - refactor(uiGen): delegate terminal and shell targets to tuiGen
-- chore: humanise hard-wrapped comments and prose
 - chore(dc-init): recover interrupted update
 - chore: file ops + path correct + vsGen
 - refactor: extract shared libs and scaffold uiGen
